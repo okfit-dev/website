@@ -1,2 +1,17 @@
-# website
-The okfit.dev documentation site, built with RSPress
+# okfit-dev/website
+
+The source of [okfit.dev](https://okfit.dev), okfit's documentation site, built with [RSPress](https://rspress.rs). Pages live under [`docs/`](docs).
+
+## Development
+
+```bash
+pnpm install
+pnpm run lint
+pnpm run lint:md
+pnpm run dev
+pnpm run build
+```
+
+Pull requests are checked by [`silk.yml`](.github/workflows/silk.yml), which runs
+[savvy-web/silk-action](https://github.com/savvy-web/silk-action) with an inline plan. Commits are
+conventional and signed off ([DCO](DCO)). See [CONTRIBUTING.md](CONTRIBUTING.md).

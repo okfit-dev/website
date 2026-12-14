@@ -1,0 +1,11 @@
+autoInstallPeers: true
+configDependencies:
+  "@okfit/pnpm-plugin-okfit": 0.1.9
+  "@savvy-web/pnpm-plugin-silk": 0.57.8
+  "@tsdoctor/pnpm-plugin-tsdoctor": 0.2.11
+minimumReleaseAgeExclude:
+  - "@okfit/pnpm-plugin-okfit"
+  - "@savvy-web/pnpm-plugin-silk"
+  - "@tsdoctor/pnpm-plugin-tsdoctor"
+packages:
+  - .
