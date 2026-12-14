@@ -1,0 +1,53 @@
+{
+	"name": "@okfit/website",
+	"version": "0.0.0",
+	"private": true,
+	"description": "The okfit.dev documentation site",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/okfit-dev/website.git"
+	},
+	"license": "MIT",
+	"author": {
+		"name": "C. Spencer Beggs",
+		"email": "spencer@savvyweb.systems",
+		"url": "https://savvyweb.systems"
+	},
+	"type": "module",
+	"scripts": {
+		"build": "NODE_OPTIONS= rspress build",
+		"dev": "NODE_OPTIONS= rspress dev",
+		"lint": "biome check --max-diagnostics=none",
+		"lint:fix": "biome check --write --max-diagnostics=none",
+		"lint:md": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc",
+		"lint:md:fix": "markdownlint-cli2 --config ./lib/configs/.markdownlint-cli2.jsonc --fix",
+		"prepare": "husky",
+		"preview": "NODE_OPTIONS= rspress preview"
+	},
+	"devDependencies": {
+		"@okfit/plugin": "catalog:okfit",
+		"@rspress/core": "catalog:rspress",
+		"@savvy-web/silk": "catalog:silk",
+		"@types/node": "^26.6.0",
+		"@types/react": "catalog:rspress",
+		"react": "catalog:rspress",
+		"react-dom": "catalog:rspress"
+	},
+	"engines": {
+		"node": ">=24.11.0"
+	},
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.29.0",
+			"onFail": "download"
+		},
+		"runtime": [
+			{
+				"name": "node",
+				"version": "26.14.0",
+				"onFail": "ignore"
+			}
+		]
+	}
+}
