@@ -1,4 +1,4 @@
-# Pull request checks, run by savvy-web/silk-action two ways while the Savvy Web bot takes over from the inline plan:
+# Pull request checks, run by savvy-web/silk two ways while the Savvy Web bot takes over from the inline plan:
 #
 # - "Silk checks": an inline plan on pull_request and merge_group. It stays the required check.
 # - "Silk plan": the bot's dispatch. The bot builds a plan from the repository's recipe and dispatches this
@@ -41,7 +41,7 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: savvy-web/silk-action@dev
+      - uses: savvy-web/silk@dev
         with:
           plan-id: ${{ inputs.plan-id }}
           api-url: https://staging-api.savvyweb.systems/v1/silk
@@ -51,11 +51,11 @@ jobs:
     if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - uses: savvy-web/silk-action@dev
+      - uses: savvy-web/silk@dev
         with:
           plan: |
             {
-              "$schema": "https://raw.githubusercontent.com/savvy-web/silk-action/main/schemas/1.0.0/silk-plan-1.0.0.json",
+              "$schema": "https://raw.githubusercontent.com/savvy-web/silk/main/schemas/6.0/plan.json",
               "id": "okfit-dev-website-${{ github.run_id }}",
               "checkout": {
                 "ref": "${{ github.ref }}",
